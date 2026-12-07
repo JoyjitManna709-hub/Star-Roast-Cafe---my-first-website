@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star Roast Café</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf3;
+    color: #39271d;
+}
+
+/* Navigation */
+header {
+    background: #38251b;
+    padding: 18px 7%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    color: #e9b66b;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    color: #e9b66b;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Hero */
+.hero {
+    min-height: 450px;
+    background:
+    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1400")
+    center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #bd8046;
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+/* Sections */
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: #754525;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* Menu */
+.filters {
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background: #e9d7c4;
+    cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #754525;
+    color: white;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    padding-bottom: 20px;
+    transition: transform .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 0 8px;
+}
+
+.card p {
+    padding: 0 10px;
+    color: #777;
+}
+
+.card h4 {
+    color: #9b5c2e;
+    margin: 12px;
+}
+
+.order-btn {
+    background: #754525;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.order-btn:hover {
+    background: #bd8046;
+}
+
+.order-count {
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+/* Offers */
+.offers {
+    background: #f0e0cf;
+    line-height: 2;
+}
+
+/* Contact */
+.contact {
+    line-height: 2;
+}
+
+footer {
+    background: #38251b;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding-top: 20px;
+    }
+
+    .navbar ul.show {
+        display: flex;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+<nav class="navbar">
+    <h1>☕ Star Roast</h1>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- Home -->
+<section class="hero" id="home">
+    <div>
+        <h2>Fresh Coffee, Happy Moments</h2>
+        <p>Discover the perfect taste of freshly brewed coffee.</p>
+        <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <h2>About Our Café</h2>
+    <p>
+        Welcome to Star Roast Café! We serve freshly brewed
+        coffee, delicious snacks and bakery treats.
+        Enjoy a cozy atmosphere with free Wi-Fi.
+    </p>
+</section>
+
+<!-- Menu -->
+<section class="menu" id="menu">
+    <h2>Our Menu</h2>
+
+    <div class="filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="hot">Hot Drinks</button>
+        <button class="filter-btn" data-category="cold">Cold Drinks</button>
+        <button class="filter-btn" data-category="bakery">Bakery</button>
+    </div>
+
+    <div class="menu-container">
+
+        <div class="card" data-category="hot">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500" alt="Espresso">
+            <h3>Espresso</h3>
+            <p>Rich and freshly brewed coffee.</p>
+            <h4>₹150</h4>
+            <button class="order-btn">Add to Order</button>
+        </div>
+
+        <div class="card" data-category="hot">
+            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=500" alt="Cappuccino">
+            <h3>Cappuccino</h3>
+            <p>Creamy coffee with milk foam.</p>
+            <h4>₹200</h4>
+            <button class="order-btn">Add to Order</button>
+        </div>
+
+        <div class="card" data-category="cold">
+            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=500" alt="Cold Coffee">
+            <h3>Cold Coffee</h3>
+            <p>Refreshing chilled coffee.</p>
+            <h4>₹180</h4>
+            <button class="order-btn">Add to Order</button>
+        </div>
+
+        <div class="card" data-category="cold">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500" alt="Iced Latte">
+            <h3>Iced Latte</h3>
+            <p>Cold milk blended with espresso.</p>
+            <h4>₹220</h4>
+            <button class="order-btn">Add to Order</button>
+        </div>
+
+        <div class="card" data-category="bakery">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500" alt="Croissant">
+            <h3>Butter Croissant</h3>
+            <p>Freshly baked buttery pastry.</p>
+            <h4>₹120</h4>
+            <button class="order-btn">Add to Order</button>
+        </div>
+
+        <div class="card" data-category="bakery">
+            <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=500" alt="Chocolate Muffin">
+            <h3>Chocolate Muffin</h3>
+            <p>Soft and delicious chocolate muffin.</p>
+            <h4>₹100</h4>
+            <button class="order-btn">Add to Order</button>
+        </div>
+
+    </div>
+
+    <p class="order-count" id="orderCount">
+        Items in your order: 0
+    </p>
+</section>
+
+<!-- Offers -->
+<section class="offers" id="offers">
+    <h2>Special Offers</h2>
+    <p>☕ Morning Combo: Coffee + Croissant at ₹250.</p>
+    <p>🎓 Student Discount: 10% off on drinks.</p>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 123 Main Street, Downtown</p>
+    <p>📞 +91 9876543210</p>
+    <p>✉ starroast@example.com</p>
+    <a href="https://maps.google.com" target="_blank" rel="noopener">
+        Open Google Maps
+    </a>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Star Roast Café | All Rights Reserved</p>
+</footer>
+
+<script>
+// Mobile Navigation
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+});
+
+// Close mobile navigation
+document.querySelectorAll("#navLinks a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+    });
+});
+
+// Menu Filtering
+const filterButtons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll(".card");
+
+filterButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+
+        const category = button.dataset.category;
+
+        filterButtons.forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        cards.forEach(function(card) {
+            if (category === "all" ||
+                card.dataset.category === category) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+});
+
+// Order Counter
+let count = 0;
+
+const orderButtons = document.querySelectorAll(".order-btn");
+const orderCount = document.getElementById("orderCount");
+
+orderButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        count++;
+
+        orderCount.textContent =
+            "Items in your order: " + count;
+
+        button.textContent = "Added ✓";
+
+        setTimeout(function() {
+            button.textContent = "Add to Order";
+        }, 1000);
+    });
+});
+
+// Welcome Message
+window.addEventListener("load", function() {
+    console.log("Welcome to Star Roast Café!");
+});
+</script>
+
+</body>
+</html>
